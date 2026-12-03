@@ -416,6 +416,56 @@
         pointer-events: none;
         max-width: 26cqw;
       }
+      /* Chart content slide */
+      .chartbox {
+        --t: -1deg;
+        position: relative;
+        margin-top: 3cqh;
+        margin-bottom: 6cqh;
+        width: 66cqw;
+        background: var(--paper);
+        padding: 1cqw 1.6cqw 1.2cqw;
+        border-radius: 0.8cqw;
+        box-shadow: 0 1.2cqw 2.4cqw rgba(0, 0, 0, 0.35);
+        animation: drop 0.9s 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+      }
+      .chartbox::before {
+        content: "";
+        position: absolute;
+        top: -1.4cqw;
+        left: 50%;
+        width: 6cqw;
+        height: 2.4cqw;
+        margin-left: -3cqw;
+        background: rgba(244, 197, 66, 0.75);
+        transform: rotate(-3deg);
+      }
+      .chartbox .ctitle {
+        font-family: "Lilita One", sans-serif;
+        color: var(--ink);
+        font-size: 1.9cqw;
+        margin-bottom: 0.6cqh;
+      }
+      .chartbox svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        font-family: "Fredoka", "Trebuchet MS", sans-serif;
+      }
+      .cbar {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: grow 0.8s calc(1s + var(--i) * 0.12s)
+          cubic-bezier(0.2, 1.2, 0.4, 1) both;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: none;
+        }
+      }
       /* Video content slide */
       .vframe {
         --t: -1deg;
@@ -567,6 +617,12 @@
           left: 3cqw;
           top: 1.5cqh;
           max-width: 60cqw;
+        }
+        .chartbox {
+          width: 90cqw;
+        }
+        .chartbox .ctitle {
+          font-size: 3.4cqw;
         }
         .vframe {
           width: 88cqw;
@@ -760,6 +816,9 @@
 
       /* ============ EDIT YOUR CONTENT HERE (code only) ============
    photos[i].src : image path/URL, e.g. "images/photo1.jpg" (leave "" to show the placeholder)
+   chart (optional, on a content slide instead of photos):
+     chart: { type: "bar" | "line", title: "...", unit: "%", max: 100 (optional),
+              data: [ { label: "Q1", value: 40 }, ... ] }   <- edit labels/values freely, 2-8 items
    NOTE: on this hosted page only data: URIs work for images; in your own project any path/URL works.
 ================================================================ */
       const CONFIG = {
@@ -788,10 +847,11 @@
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "SYSTEM OPERATION",
             photos: [
-              { src: "./assets/mik.jpg", caption: "Maickel Pebriano Pandie" },
+              { src: "./assets/mpp.jpg", caption: "Maickel Pebriano Pandie" },
               { src: "./assets/iqr.jpg", caption: "Iqbal Razi" },
               { src: "./assets/feg.jpg", caption: "Feri Gunawan" },
               { src: "./assets/kmr.jpg", caption: "Keke Mulia Rahmawati" },
+              { src: "./assets/fps.jpg", caption: "Fasya Prandari Shafira" },
             ],
           },
           {
@@ -803,11 +863,26 @@
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "DOORPRIZE",
             photos: [
-              { src: "./assets/doorprize/kipas.jpeg", caption: "Kipas Angin Midea" },
-              { src: "./assets/doorprize/blender.jpeg", caption: "Blender Cosmos Kaca" },
-              { src: "./assets/doorprize/hair.jpeg", caption: "Hair Dryer Essential Philips Ungu" },
-              { src: "./assets/doorprize/pb.jpeg", caption: "Power bank wirelless robot" },
-              { src: "./assets/doorprize/band.jpeg", caption: "Xiaomi Smart Band 9 Active" },
+              {
+                src: "./assets/doorprize/kipas.jpeg",
+                caption: "Kipas Angin Midea",
+              },
+              {
+                src: "./assets/doorprize/blender.jpeg",
+                caption: "Blender Cosmos Kaca",
+              },
+              {
+                src: "./assets/doorprize/hair.jpeg",
+                caption: "Hair Dryer Essential Philips Ungu",
+              },
+              {
+                src: "./assets/doorprize/pb.jpeg",
+                caption: "Power bank wirelless robot",
+              },
+              {
+                src: "./assets/doorprize/band.jpeg",
+                caption: "Xiaomi Smart Band 9 Active",
+              },
             ],
           },
           {
@@ -834,47 +909,71 @@
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "DOORPRIZE",
             photos: [
-              { src: "./assets/doorprize/pan.jpeg", caption: "Freemir pan isi 2 20/20" },
-              { src: "./assets/doorprize/vacuum.jpeg", caption: "Gaboor Vacuun Cleaner 5 in 1" },
+              {
+                src: "./assets/doorprize/pan.jpeg",
+                caption: "Freemir pan isi 2 20/20",
+              },
+              {
+                src: "./assets/doorprize/vacuum.jpeg",
+                caption: "Gaboor Vacuun Cleaner 5 in 1",
+              },
               { src: "./assets/doorprize/map.jpeg", caption: "MAP Voucher" },
-              { src: "./assets/doorprize/cctv.jpeg", caption: "CCTV Indoor Bardi" },
-              { src: "./assets/doorprize/kompor.jpeg", caption: "Kompor Portable Oxone" },
+              {
+                src: "./assets/doorprize/cctv.jpeg",
+                caption: "CCTV Indoor Bardi",
+              },
+              {
+                src: "./assets/doorprize/kompor.jpeg",
+                caption: "Kompor Portable Oxone",
+              },
             ],
           },
+          // {
+          //   header: "ISTD PLANNING CYCLE & PTA 2026",
+          //   title: "FREE TALK",
+          //   photos: [],
+          // },
+          // {
+          //   header: "ISTD PLANNING CYCLE & PTA 2026",
+          //   title: "FREE TALK Q&A",
+          //   photos: [],
+          // },
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
-            title: "FREE TALK",
-            photos: [],
-          },
-          {
-            header: "ISTD PLANNING CYCLE & PTA 2026",
-            title: "FREE TALK Q&A",
+            title: "Video Showing",
             photos: [],
           },
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "DOORPRIZE",
             photos: [
-              { src: "./assets/doorprize/band.jpeg", caption: "Xiaomi Smart Band 9 Active" },
-              { src: "./assets/doorprize/kompor.jpeg", caption: "Kompor Portable Oxone" },
-              { src: "./assets/doorprize/pb.jpeg", caption: "Power bank wirelless robot" },
-              { src: "./assets/doorprize/vacuum.jpeg", caption: "Gaboor Vacuun Cleaner 5 in 1" },
+              {
+                src: "./assets/doorprize/band.jpeg",
+                caption: "Xiaomi Smart Band 9 Active",
+              },
+              {
+                src: "./assets/doorprize/kompor.jpeg",
+                caption: "Kompor Portable Oxone",
+              },
+              {
+                src: "./assets/doorprize/pb.jpeg",
+                caption: "Power bank wirelless robot",
+              },
+              {
+                src: "./assets/doorprize/vacuum.jpeg",
+                caption: "Gaboor Vacuun Cleaner 5 in 1",
+              },
               { src: "./assets/doorprize/map.jpeg", caption: "MAP Voucher" },
-            ],
-          },
-          {
-            header: "ISTD PLANNING CYCLE & PTA 2026",
-            title: "DOORPRIZE",
-            photos: [
-              { src: "./assets/doorprize/pb.jpeg", caption: "Power bank wirelless robot" },
-              { src: "./assets/doorprize/hair.jpeg", caption: "Hair Dryer Essential Philips Ungu" },
-              { src: "./assets/doorprize/blender.jpeg", caption: "Blender Cosmos Kaca" },
-              { src: "./assets/doorprize/kipas.jpeg", caption: "Kipas Angin Midea" },
             ],
           },
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "COFFEE BREAK AND ASHAR PRAYER",
+            photos: [],
+          },
+          {
+            header: "ISTD PLANNING CYCLE & PTA 2026",
+            title: "AWARDING",
             photos: [],
           },
           {
@@ -921,9 +1020,7 @@
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "WINNER The Wild Storyteller",
-            photos: [
-              { src: "./assets/feg.jpg", caption: "Feri Gunawan" },
-            ],
+            photos: [{ src: "./assets/feg.jpg", caption: "Feri Gunawan" }],
           },
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
@@ -946,8 +1043,14 @@
             title: "The Valley Mist",
             photos: [
               { src: "./assets/nrp.jpg", caption: "Nanda Riski Permana" },
-              { src: "./assets/mfg.jpg", caption: "Mohamad Fahrio Ghanial Fatihah" },
-              { src: "./assets/mag.jpg", caption: "Muhammad Ardhana Gusti Syahputra" },
+              {
+                src: "./assets/mfg.jpg",
+                caption: "Mohamad Fahrio Ghanial Fatihah",
+              },
+              {
+                src: "./assets/mag.jpg",
+                caption: "Muhammad Ardhana Gusti Syahputra",
+              },
             ],
           },
           {
@@ -969,9 +1072,7 @@
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "WINNER The Evergreen Spirit",
-            photos: [
-              { src: "./assets/iqr.jpg", caption: "Iqbal Razi" },
-            ],
+            photos: [{ src: "./assets/iqr.jpg", caption: "Iqbal Razi" }],
           },
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
@@ -985,9 +1086,7 @@
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "WINNER The Sunshine Bloom",
-            photos: [
-              { src: "./assets/hin.jpg", caption: "Hideaki Nonaka" },
-            ],
+            photos: [{ src: "./assets/hin.jpg", caption: "Hideaki Nonaka" }],
           },
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
@@ -1001,9 +1100,67 @@
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "WINNER The Wild Explorer",
+            photos: [{ src: "./assets/wid.jpg", caption: "Wilbertus Darmadi" }],
+          },
+
+          {
+            header: "ISTD PLANNING CYCLE & PTA 2026",
+            title: "DOORPRIZE",
             photos: [
-              { src: "./assets/wid.jpg", caption: "Wilbertus Darmadi" },
+              {
+                src: "./assets/doorprize/pb.jpeg",
+                caption: "Power bank wirelless robot",
+              },
+              {
+                src: "./assets/doorprize/hair.jpeg",
+                caption: "Hair Dryer Essential Philips Ungu",
+              },
+              {
+                src: "./assets/doorprize/blender.jpeg",
+                caption: "Blender Cosmos Kaca",
+              },
+              {
+                src: "./assets/doorprize/kipas.jpeg",
+                caption: "Kipas Angin Midea",
+              },
             ],
+          },
+          {
+            header: "ISTD PLANNING CYCLE & PTA 2026",
+            title: "QUESTIONNAIRE",
+            photos: [],
+          },
+          {
+            header: "ISTD PLANNING CYCLE & PTA 2026",
+            title: "BIGGEST TREASURE",
+            chart: {
+              type: "bar",
+              title: "BIGGEST TREASURE",
+              unit: "",
+              data: [
+                { label: "Teamwork", value: 11 },
+                { label: "Adaptability", value: 6 },
+                { label: "Trust", value: 4 },
+                { label: "Innovation", value: 3 },
+                { label: "Positive Energy", value: 3 },
+              ],
+            },
+          },
+          {
+            header: "ISTD PLANNING CYCLE & PTA 2026",
+            title: "BIGGEST HOPE",
+            chart: {
+              type: "bar",
+              title: "BIGGEST HOPE",
+              unit: "",
+              data: [
+                { label: "More Appreciation", value: 9 },
+                { label: "Better Work-Life Balance", value: 9 },
+                { label: "Better Collaboration", value: 6 },
+                { label: "Stronger Communication", value: 4 },
+                { label: "More Innovation", value: 2 },
+              ],
+            },
           },
           // {
           //   header: "ISTD PLANNING CYCLE & PTA 2026",
@@ -1016,11 +1173,6 @@
           //     loop: false,
           //   },
           // },
-          {
-            header: "ISTD PLANNING CYCLE & PTA 2026",
-            title: "Video Showing",
-            photos: [],
-          },
           {
             header: "ISTD PLANNING CYCLE & PTA 2026",
             title: "AMAZING RACE",
@@ -1269,7 +1421,12 @@
           : video.src;
         return h(
           "div",
-          { className: "vframe", ref: box, onTouchStart: stop, onTouchEnd: stop },
+          {
+            className: "vframe",
+            ref: box,
+            onTouchStart: stop,
+            onTouchEnd: stop,
+          },
           video.src
             ? h("iframe", {
                 src: embedSrc,
@@ -1310,6 +1467,159 @@
         );
       }
 
+      function Chart({ chart }) {
+        const d = (chart.data || []).slice(0, 8),
+          n = Math.max(d.length, 1),
+          unit = chart.unit || "",
+          W = 720,
+          L = 46,
+          R = 16,
+          T = 26,
+          ph = 170,
+          band = (W - L - R) / n,
+          fs = n <= 4 ? 16 : n <= 6 ? 14 : 12, // label font size shrinks as items grow
+          wrap = (s, m) => {
+            const out = [];
+            let cur = "";
+            String(s)
+              .split(" ")
+              .forEach((w) => {
+                if (cur && (cur + " " + w).length > m) {
+                  out.push(cur);
+                  cur = w;
+                } else cur = cur ? cur + " " + w : w;
+              });
+            if (cur) out.push(cur);
+            return out;
+          },
+          lines = d.map((x) =>
+            wrap(x.label, Math.max(6, Math.floor(band / (fs * 0.55)))),
+          ),
+          B = 16 + Math.max(1, ...lines.map((l) => l.length)) * (fs + 3),
+          H = T + ph + B,
+          raw = Math.max(...d.map((x) => +x.value || 0), 1),
+          step = Math.pow(10, Math.floor(Math.log10(raw))) / 2,
+          max = chart.max || Math.ceil(raw / step / 4) * step * 4,
+          pal = chart.colors || [
+            "#4f9a3a",
+            "#f4c542",
+            "#6b4423",
+            "#2c7a2f",
+            "#e08a2e",
+            "#7cc46a",
+            "#a6773c",
+            "#14522c",
+          ],
+          X = (i) => L + band * (i + 0.5),
+          Y = (v) => T + ph - (Math.max(0, v) / max) * ph,
+          fmt = (v) => (Math.round(v * 100) / 100).toLocaleString() + unit,
+          line = chart.type === "line";
+        return h(
+          "div",
+          { className: "chartbox" },
+          chart.title ? h("div", { className: "ctitle" }, chart.title) : null,
+          h(
+            "svg",
+            {
+              viewBox: "0 0 " + W + " " + H,
+              role: "img",
+              "aria-label": chart.title || "Chart",
+            },
+            [0, 1, 2, 3, 4].map((k) =>
+              h(
+                "g",
+                { key: "g" + k },
+                h("line", {
+                  x1: L,
+                  x2: W - R,
+                  y1: Y((max / 4) * k),
+                  y2: Y((max / 4) * k),
+                  stroke: "#2f6b2a",
+                  strokeOpacity: k ? 0.18 : 0.6,
+                  strokeWidth: k ? 1 : 2,
+                }),
+                h(
+                  "text",
+                  {
+                    x: L - 8,
+                    y: Y((max / 4) * k) + 4,
+                    textAnchor: "end",
+                    fontSize: 13,
+                    fill: "#6b4423",
+                  },
+                  fmt((max / 4) * k),
+                ),
+              ),
+            ),
+            line && d.length > 1
+              ? h("polyline", {
+                  fill: "none",
+                  stroke: pal[0],
+                  strokeWidth: 4,
+                  strokeLinejoin: "round",
+                  strokeLinecap: "round",
+                  points: d
+                    .map((x, i) => X(i) + "," + Y(+x.value || 0))
+                    .join(" "),
+                })
+              : null,
+            d.map((x, i) => {
+              const v = +x.value || 0,
+                c = pal[i % pal.length];
+              return h(
+                "g",
+                { key: i },
+                line
+                  ? h("circle", {
+                      cx: X(i),
+                      cy: Y(v),
+                      r: 7,
+                      fill: c,
+                      stroke: "#fffdf0",
+                      strokeWidth: 2,
+                    })
+                  : h("rect", {
+                      className: "cbar",
+                      style: { "--i": i },
+                      x: X(i) - band * 0.3,
+                      y: Y(v),
+                      width: band * 0.6,
+                      height: T + ph - Y(v),
+                      rx: 5,
+                      fill: c,
+                    }),
+                h(
+                  "text",
+                  {
+                    x: X(i),
+                    y: Y(v) - 9,
+                    textAnchor: "middle",
+                    fontSize: 15,
+                    fontWeight: 600,
+                    fill: "#2f6b2a",
+                  },
+                  fmt(v),
+                ),
+                h(
+                  "text",
+                  {
+                    x: X(i),
+                    y: T + ph + 8 + fs,
+                    textAnchor: "middle",
+                    fontSize: fs,
+                    fontWeight: 600,
+                    fill: "#6b4423",
+                  },
+                  lines[i].map((t, k) =>
+                    h("tspan", { key: k, x: X(i), dy: k ? fs + 3 : 0 }, t),
+                  ),
+                ),
+              );
+            }),
+          ),
+        );
+      }
+
       function Content({ data }) {
         const photos = (data.photos || []).slice(0, 5),
           em = ["🌴", "🛶", "🦁", "🦜", "🐒"],
@@ -1323,24 +1633,26 @@
             { className: "brush", style: { padding: "2.6cqh 6cqw" } },
             h(Editable, { tag: "h2", text: data.title }),
           ),
-          data.video
-            ? h(VideoPlayer, { video: data.video })
-            : h(
-            "div",
-            { className: "cards", "data-n": photos.length },
-            photos.map((p, i) =>
-              h(
-                "div",
-                {
-                  key: i,
-                  className: "card",
-                  style: { "--t": tilt[i % 5], "--i": i },
-                },
-                h(Pic, { src: p.src, emoji: em[i % 5] }),
-                h(Editable, { cls: "cap", text: p.caption }),
-              ),
-            ),
-          ),
+          data.chart
+            ? h(Chart, { chart: data.chart })
+            : data.video
+              ? h(VideoPlayer, { video: data.video })
+              : h(
+                  "div",
+                  { className: "cards", "data-n": photos.length },
+                  photos.map((p, i) =>
+                    h(
+                      "div",
+                      {
+                        key: i,
+                        className: "card",
+                        style: { "--t": tilt[i % 5], "--i": i },
+                      },
+                      h(Pic, { src: p.src, emoji: em[i % 5] }),
+                      h(Editable, { cls: "cap", text: p.caption }),
+                    ),
+                  ),
+                ),
         );
       }
 
@@ -1457,7 +1769,9 @@
                   "div",
                   { key: r, className: "dotrow" },
                   Array.from(
-                    { length: Math.min(DOTS_PER_ROW, TOTAL - r * DOTS_PER_ROW) },
+                    {
+                      length: Math.min(DOTS_PER_ROW, TOTAL - r * DOTS_PER_ROW),
+                    },
                     (_, c) => {
                       const k = r * DOTS_PER_ROW + c;
                       return h("button", {
